@@ -7493,7 +7493,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
 </script>
 <script id="kp-boot">window.KP_BOOT=/*KPB*/null/*KPE*/;</script>
 <script>(()=>{'use strict';
-const APP_VER='0.999987';const sgOf=v=>(v===0||v==='0'||+v>0)?+v:1;const gapCost=(g,sg)=>g<=sg?sg-g:(g-sg)*2;   // sgOf：きょうだいの間隔（既定は1枠）／gapCost：間隔のずれの点数（あけすぎより、あけられない（続けて）のほうを軽くする）
+const APP_VER='0.999988';const sgOf=v=>(v===0||v==='0'||+v>0)?+v:1;const gapCost=(g,sg)=>g<=sg?sg-g:(g-sg)*2;   // sgOf：きょうだいの間隔（既定は1枠）／gapCost：間隔のずれの点数（あけすぎより、あけられない（続けて）のほうを軽くする）
 const SLOT_LENS=[5,10,15,20,25,30,35,40,45,50,55,60];const NEWV_TXT='新しい版のかこピタで作られたファイルのときは、新しい版のかこピタで開いてください';const DATA_V=1;   // DATA_V：この版が読める、データの形の世代。これより新しいデータは、新しい版で開くよう案内する
 const OLD_SECURE_TXT2='入力された情報は、この{行事}の日程調整以外の目的には使用しません。通信はGoogleの暗号化（HTTPS）で保護されます。回答は学校の教職員が適切に管理します。第三者に提供することはありません。';const OLD_SECURE_TXT='入力された情報は、この日時調整の目的以外には使用しません。通信はGoogleの暗号化（HTTPS）で保護されます。回答は学校の教職員が管理するスプレッドシートにのみ保存され、校内で適切に管理します。第三者に提供することはありません。';const APP_AUTHOR='フジイヨウスケ';
 const $=(s,r=document)=>r.querySelector(s);
@@ -8213,10 +8213,10 @@ function ask({title,body='',buttons,sticky=false}){
     root.appendChild(el);const p=el.querySelector('.btn.pri')||el.querySelector('.btn');p&&p.focus();
   });
 }
-function openDlg(html,{wide=false}={}){
+function openDlg(html,{wide=false,onClose}={}){
   const root=$('#modal-root'),el=document.createElement('div');el.className='scrim';
   el.innerHTML=`<div class="dlg ${wide?'wide':''}" role="dialog" aria-modal="true">${html}</div>`;
-  const close=()=>{document.removeEventListener('keydown',kd,true);el.remove();render()};
+  const close=()=>{document.removeEventListener('keydown',kd,true);el.remove();render();if(onClose)onClose()};
   const kd=e=>{if(e.key==='Escape'){if(root.lastElementChild!==el)return;e.stopImmediatePropagation();close()}};document.addEventListener('keydown',kd,true);
   el.addEventListener('mousedown',e=>{if(e.target===el)close()});el._close=close;root.appendChild(el);return el;
 }
@@ -10833,7 +10833,7 @@ function vPrint(){
     ${(U.mode==='notice'&&isVisit())?`<label class="tog" style="margin-top:12px"><input type="checkbox" data-ch="paddrslip" ${pAddrSlip()?'checked':''}>個票（お知らせ）に、訪問先の住所も印刷する</label>`:''}
     <div class="${isDocM(U.mode)?(DP.pages.length?'okbox':'warnbox'):(T.out.length?'okbox':'warnbox')}" style="margin-top:14px">${isDocM(U.mode)?`対象 <b>${docClassList().length}学級</b> → <b>${DP.pages.length}枚</b>（${paperLabel(U.mode)}）`:`対象 <b>${T.out.length}名</b> → ${paperLabel(U.mode)} <b>${pages}枚</b>（${PW[0]>PW[1]?'左右2段':'上下2段'}）${T.noPlace.length?`<br>回答済みで日時未定のため除く：${T.noPlace.length}名`:''}${T.asRemind&&T.asRemind.length?`<br>うち、催促状にして印刷：${T.asRemind.length}名`:''}${T.skipped.length?`<br>未回答のため除く：${T.skipped.length}名`:''}`}</div>
     ${U.mode==='blocks'?blocksWarnHtml():''}
-    ${U.mode==='letter'?letterPanel():''}<div class="row" style="margin-top:12px"><button class="btn" data-act="${U.mode==='letter'?'p-ltpl':'p-tpl'}">${ic('gear',16)}文面を編集する</button>${U.mode==='letter'?'<button class="btn" data-act="p-docx">Wordファイル（.docx）で保存</button>':''}<button class="btn" data-act="p-test" ${(DOC?DP.pages.length:T.out.length)?'':'disabled'}>${ic('print',16)}1枚だけ試し印刷</button></div>
+    ${U.mode==='letter'?letterPanel():''}<div class="row" style="margin-top:12px"><button class="btn" data-act="${U.mode==='letter'?'p-ltpl':'p-tpl'}">${ic('gear',16)}文面を編集する</button><button class="btn sm" data-act="docs-out">${ic('down',15)}文書の設定だけをファイルに書き出す</button><button class="btn sm" data-act="docs-in">${ic('folder',15)}文書の設定だけを読み込む</button>${U.mode==='letter'?'<button class="btn" data-act="p-docx">Wordファイル（.docx）で保存</button>':''}<button class="btn" data-act="p-test" ${(DOC?DP.pages.length:T.out.length)?'':'disabled'}>${ic('print',16)}1枚だけ試し印刷</button></div>
     <p class="tiny muted" style="margin-top:8px">印刷の画面で「PDFに保存」を選ぶと、PDFファイルにもできます。</p></section>
    <section class="panel"><h2>印刷前の点検<small>${iss.length?iss.length+'件':'問題なし'}</small></h2>${iss.length?iss.map(i=>`<div class="${i.lv==='ng'?'ngbox':'warnbox'}" style="margin-bottom:8px">${esc(i.t)}${i.names?`<div class="tiny" style="margin-top:4px">${i.names.slice(0,6).map(s=>esc(clsLabel(s.g,s.c)+' '+s.n+'番 '+s.name)).join('、')}${i.names.length>6?' ほか':''}</div>`:''}<div style="margin-top:6px"><button class="btn sm" data-act="${i.go==='namefont'?'namefont':i.go==='ngreview'?'ng-review':'go'}" data-v="${i.go}">${{ngreview:'配置を見直す',grid:'かこピタ（配置）を開く',cond:'条件を開く',roster:'名簿を開く',schedule:'日程を開く',setup:'準備を開く',form:'フォームを開く',namefont:'名前のフォントを選ぶ'}[i.go]||'開く'}</button></div></div>`).join(''):'<div class="okbox">日時の抜けや空欄はありません。</div>'}</section></div>
   <section class="panel pvpanel"><h2>プレビュー<small>${pages?`全${pages}枚（上から順に表示）`:'対象がいません'}</small></h2>${pv?`<div class="row pvctl" style="position:sticky;top:0;z-index:2;background:var(--panel,#fff);padding:4px 0 6px;justify-content:center;align-items:center;gap:6px"><button class="btn sm" data-act="pv-zoom" data-v="out" aria-label="縮小">－</button><b id="pvz" style="min-width:52px;text-align:center">${Math.round(PVZ*100)}%</b><button class="btn sm" data-act="pv-zoom" data-v="in" aria-label="拡大">＋</button><button class="btn sm" data-act="pv-zoom" data-v="fit">横幅に合わせる</button></div><div class="pvlist" data-keep="pv2">${first.length?pvl.map(s=>{const sc=Math.max(.3,Math.min(.7,600/(DP.w*3.7795),(innerHeight-250)/(DP.h*3.7795)));return `<div class="pvbox" data-w="${DP.w}" data-h="${DP.h}" style="width:${(DP.w*sc).toFixed(1)}mm;height:${(DP.h*sc).toFixed(1)}mm"><div class="pvin" style="width:${DP.w}mm;height:${DP.h}mm;transform:scale(${sc.toFixed(3)})">${s}</div></div>`}).join(''):''}${pages>PVN?`<div class="row" style="justify-content:center;margin-top:8px"><button class="btn sm" data-act="p-pvmore">つづきを表示（残り${pages-PVN}枚）</button></div>`:''}</div>`:'<div class="empty"><h3>印刷する人がいません</h3><p>対象の学級を選ぶか、配置を進めてください。</p></div>'}</section></div></div>`;
@@ -10898,9 +10898,28 @@ function reviewPlacement(x){   // 「4. かこピタ（配置）」の、その�
 A['ng-review']=()=>{const i=printIssues(UI.print.mode).find(z=>z.go==='ngreview');if(i)reviewPlacement(i.ngp[0])};
 A['p-print']=()=>doPrint(false);
 A['p-test']=()=>doPrint(true);
+/* ===== 文書の設定（日程のお知らせ・未回答の催促状・保護者への案内文書の文面）だけの書き出し・読み込み ===== */
+const DOC_APP='kakopita-docs';
+function docsPack(){const L=P.letter||{};return{app:DOC_APP,v:1,savedAt:new Date().toISOString(),appVer:APP_VER,tpl:P.tpl||{},letter:{t:L.t,pk:L.pk,rd:L.rd}}}   // 名簿・日程・配置などは入れない（個人情報を含まない）
+A['docs-out']=()=>{dlText(JSON.stringify(docsPack(),null,1),`かこピタ_文書の設定_${todayISO()}.json`,'application/json');toast('文書の設定をファイルに書き出しました（来年度は、「文書の設定だけを読み込む」で使えます）',{ms:7000})};
+A['docs-in']=()=>{const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';
+  inp.onchange=async()=>{const f=inp.files[0];if(!f)return;let d=null;try{d=JSON.parse(await f.text())}catch(e){}
+    if(!d||d.app!==DOC_APP){toast('文書の設定のファイルではありません。「文書の設定だけをファイルに書き出す」で作ったファイルを選んでください',{kind:'warn',ms:8000});return}
+    const obj=x=>x&&typeof x==='object'&&!Array.isArray(x),lt=obj(d.letter)?d.letter:{},c=x=>obj(x)?Object.keys(x).length:0;
+    const r=await ask({title:'文書の設定を読み込みますか',body:`<p>「${esc(f.name)}」の、次の内容を読み込みます。</p><ul style="margin:0 0 0 18px;line-height:1.8"><li>日程のお知らせ・未回答の催促状の文面：${c(d.tpl)}種類</li><li>保護者への案内文書の文面：${c(lt.t)}種類</li><li>裏面（やさしい日本語・外国語）の文面：${c(lt.pk)}種類</li></ul><p style="margin-top:8px"><b>いまの文書の設定は、置き換わります</b>（名簿・日程・配置などは、変わりません）。置き換える前の状態は、「設定」→「保存とバックアップ」の「以前の状態に戻す…」に残します。</p>`,buttons:[{id:0,label:'やめる'},{id:1,label:'読み込む',kind:'pri'}]});
+    if(r!==1)return;await makeBackup('文書の設定を読み込む前');
+    act(()=>{P.letter=P.letter||{};if(obj(d.tpl)&&c(d.tpl))P.tpl=d.tpl;else delete P.tpl;
+      for(const k of ['t','pk','rd']){if(lt[k]!=null&&(!obj(lt[k])||c(lt[k])||Array.isArray(lt[k])))P.letter[k]=lt[k];else delete P.letter[k]}});
+    toast('文書の設定を読み込みました',{ms:5000})};
+  inp.click()};
+UI.docDirty=false;UI.docNoted=false;
+async function docAfterEdit(){   // 文書の編集画面を閉じたとき、書き換えていれば、1回の作業で最初の1回だけ案内を出す
+  if(!UI.docDirty||UI.docNoted)return;UI.docNoted=true;UI.docDirty=false;
+  const r=await ask({title:'書き換えた文書は、データ（JSON）に保存されます',body:`<p>いま書き換えた文書は、このHTMLファイルの中ではなく、<b>データ（JSONファイル）の中</b>に保存されます。<br>新しいHTMLを開いたり、来年度に使い回したりするときは、HTMLだけでは、書き換えた文書は引き継がれません。</p><p style="margin:10px 0 4px"><b>■ 忘れないために</b></p><ol style="margin:0 0 0 20px;line-height:1.8"><li>「文書の設定だけをファイルに書き出す」で、文書の設定を保存する（「設定」→「保存とバックアップ」、または印刷の画面の「文面を編集する」の隣にあります）</li><li>新しいHTMLで使うときは、「文書の設定だけを読み込む」で、そのファイルを読み込む</li></ol>`,buttons:[{id:0,label:'OK'},{id:1,label:'今すぐ書き出す',kind:'pri'}]});
+  if(r===1)A['docs-out']()}
 A['p-tpl']=()=>{
   let cur=UI.print.mode==='notice'?(isVisit()?'visit':'meeting'):(UI.print.rState==='after'?'remindAfter':'remindBefore');
-  const el=openDlg('',{wide:true}),box=$('.dlg',el);
+  const el=openDlg('',{wide:true,onClose:docAfterEdit}),box=$('.dlg',el);
   const paint=()=>{const T=tplGet(cur);
     box.innerHTML=`<h2>文面を編集する</h2><div class="seg" style="margin-bottom:10px;flex-wrap:wrap">${Object.keys(TPL_NAMES).map(k=>`<button data-tn="${k}" class="${k===cur?'on':''}">${TPL_NAMES[k]}</button>`).join('')}</div>
      <p class="tiny muted" style="margin-bottom:10px">次の言葉は、児童生徒ごとに自動で入れ替わります：<b>{行事} {学年} {組} {番} {名前} {日付} {時刻} {印刷する日付} {学校} {電話} {担任} {今}</b>（お知らせの{日付}は面談の日、催促状の{日付}は{印刷する日付}と同じです）。お知らせは、行事の種類が「家庭訪問」のとき自動で家庭訪問用になります。</p>
@@ -10908,7 +10927,7 @@ A['p-tpl']=()=>{
      <div class="acts"><button class="btn ghost" data-tr="1">この文面を初期値に戻す</button><button class="btn pri" data-close>閉じる</button></div>`;
   };
   paint();
-  el.addEventListener('input',e=>{const f=e.target.dataset.tf;if(!f)return;P.tpl=P.tpl||{};P.tpl[cur]=Object.assign({},P.tpl[cur]||{},{[f]:e.target.value});VER++;scheduleSave()});
+  el.addEventListener('input',e=>{const f=e.target.dataset.tf;if(!f)return;UI.docDirty=true;P.tpl=P.tpl||{};P.tpl[cur]=Object.assign({},P.tpl[cur]||{},{[f]:e.target.value});VER++;scheduleSave()});
   el.addEventListener('click',e=>{
     if(e.target.closest('[data-close]')){el._close();return}
     const tn=e.target.closest('[data-tn]');if(tn){cur=tn.dataset.tn;paint();return}
@@ -11463,7 +11482,7 @@ A['p-ltrans']=async()=>{
   P.letter=P.letter||{};
   await ask({title:'書き換えた部分のふりがなについて',body:furiEditNote(),buttons:[{id:1,label:'確認しました',kind:'pri'}]});
   let cur=letOpt('lang')||'ej',warned=false;const names=['ej',...LET_LANGS];
-  const el=openDlg('',{wide:true}),box=$('.dlg',el);
+  const el=openDlg('',{wide:true,onClose:docAfterEdit}),box=$('.dlg',el);
   const note=()=>cur==='ej'?`<div class="${TK?'okbox':'warnbox'}" style="margin-bottom:8px">${TK?'辞書を読み込み済みなので、書き換えた部分にも、ふりがなが<b>自動で</b>付きます（読みは、印刷前に確認してください）。':'いま辞書が読み込まれていないため、<b>書き換えた部分には、ふりがなが付きません</b>。〔漢字|よみ〕の形で書くと、そのふりがなが付きます。「ふりがな辞書を読み込む」で辞書を読み込むと、自動で付きます。'}</div>`:'';
   const paint=()=>{const pk=packGet(cur),ov=(P.letter.pk||{})[cur]||{};
     box.innerHTML=`<h2>裏面（やさしい日本語・外国語）の文面を編集する</h2><div class="seg" style="flex-wrap:wrap;margin-bottom:8px">${names.map(k=>`<button data-lk="${k}" class="${k===cur?'on':''}">${esc(letLangName(k))}</button>`).join('')}</div>${note()}
@@ -11474,7 +11493,7 @@ A['p-ltrans']=async()=>{
   paint();
   el.addEventListener('input',e=>{const t=e.target;
     if(t.dataset.rd){P.letter.rd=t.value.split('\n').map(l=>{const m=l.split('=');return{w:(m[0]||'').trim(),r:(m[1]||'').trim()}}).filter(x=>x.w&&x.r);VER++;scheduleSave();return}
-    const k=t.dataset.pk;if(!k)return;P.letter.pk=P.letter.pk||{};(P.letter.pk[cur]=P.letter.pk[cur]||{})[k]=t.value;VER++;scheduleSave();
+    const k=t.dataset.pk;if(!k)return;UI.docDirty=true;P.letter.pk=P.letter.pk||{};(P.letter.pk[cur]=P.letter.pk[cur]||{})[k]=t.value;VER++;scheduleSave();
     if(cur==='ej'&&!warned){warned=true;toast(TK?'書き換えた部分にも、ふりがなが自動で付きます':'書き換えた部分には、ふりがなが付きません（〔漢字|よみ〕と書けば付きます）')}});
   el.addEventListener('click',async e=>{
     if(e.target.closest('[data-close]')){el._close();render();return}
@@ -11490,7 +11509,7 @@ CH.lurl=el=>{P.letter=P.letter||{};P.letter.url=el.value.trim();UI.form.codeIn=e
 function letFmtFirstType(){const g=letGroups()[0];return g?g.type:letType(1)}
 A['p-ltpl']=()=>{
   P.letter=P.letter||{};let cur=letFmtFirstType();
-  const el=openDlg('',{wide:true}),box=$('.dlg',el);
+  const el=openDlg('',{wide:true,onClose:docAfterEdit}),box=$('.dlg',el);
   const paint=()=>{const T=letGet(cur);
     box.innerHTML=`<h2>案内文書の文面を編集する</h2>
      <div class="seg" style="margin-bottom:10px;flex-wrap:wrap">${Object.keys(LET_NAMES).map(k=>`<button data-lk="${k}" class="${k===cur?'on':''}">${LET_NAMES[k]}</button>`).join('')}</div>
@@ -11498,7 +11517,7 @@ A['p-ltpl']=()=>{
      <div style="display:flex;flex-direction:column;gap:10px;max-height:50vh;overflow:auto;padding-right:6px">${letFields(cur).map(f=>`<label class="f">${LET_LABEL[f]}<textarea class="paste" data-lt="${f}" rows="${f==='items'?9:f==='body'||f==='slip'||f==='slipBtn'?4:f==='greet'?3:1}" style="min-height:auto;font-family:inherit;font-size:13.5px">${esc(T[f])}</textarea></label>`).join('')}</div>
      <div class="acts"><button class="btn ghost" data-lr="1">この文面を初期値に戻す</button><button class="btn pri" data-close>閉じる</button></div>`};
   paint();
-  el.addEventListener('input',e=>{const t=e.target,f=t.dataset&&t.dataset.lt;if(!f)return;P.letter.t=P.letter.t||{};P.letter.t[cur]=Object.assign({},P.letter.t[cur]||{},{[f]:t.value});VER++;scheduleSave()});
+  el.addEventListener('input',e=>{const t=e.target,f=t.dataset&&t.dataset.lt;if(!f)return;UI.docDirty=true;P.letter.t=P.letter.t||{};P.letter.t[cur]=Object.assign({},P.letter.t[cur]||{},{[f]:t.value});VER++;scheduleSave()});
   el.addEventListener('click',e=>{
     if(e.target.closest('[data-close]')){el._close();render();return}
     const lk=e.target.closest('[data-lk]');if(lk){cur=lk.dataset.lk;paint();return}
@@ -13616,7 +13635,7 @@ A['settings']=()=>{
    <div class="row"><button class="btn sm" data-set="newevent">${ic('trash',15)}データを消す…</button><button class="btn sm" data-set="sample">${ic('sparkle',15)}サンプルデータを読み込む</button><span class="tiny muted">「データを消す」では、消す内容を選べます（標準は、名簿を残して条件・配置・日程だけ消す）</span></div>
    <h3 style="margin:18px 0 8px;font-size:14px">保存とバックアップ</h3>
    <p class="tiny muted" style="margin-bottom:8px">自動保存：${SH.on?'共有フォルダ':'このブラウザの中'}（${SAVE.at?fullTs(SAVE.at):'まだ保存していません'}）。ブラウザの履歴を消したり、PCが初期化されたりすると消えるので、大事な節目にはファイルに書き出しておくと安心です。</p>
-   <div class="row"><button class="btn sm" data-set="fdl">${ic('down',15)}今の状態をファイルに書き出す</button><button class="btn sm" data-set="fopen">${ic('folder',15)}ファイルを開く…</button>${SH.on?`<button class="btn sm" data-set="sbk">${ic('undo',15)}共有フォルダのバックアップから戻す…</button><button class="btn sm" data-set="bk" style="opacity:.6;font-weight:500">ブラウザ内の以前の状態…</button>`:`<button class="btn sm" data-set="bk">${ic('undo',15)}以前の状態に戻す…</button>`}</div>
+   <div class="row"><button class="btn sm" data-set="fdl">${ic('down',15)}今の状態をファイルに書き出す</button><button class="btn sm" data-set="fopen">${ic('folder',15)}ファイルを開く…</button><button class="btn sm" data-set="docout">${ic('down',15)}文書の設定だけをファイルに書き出す</button><button class="btn sm" data-set="docin">${ic('folder',15)}文書の設定だけを読み込む</button>${SH.on?`<button class="btn sm" data-set="sbk">${ic('undo',15)}共有フォルダのバックアップから戻す…</button><button class="btn sm" data-set="bk" style="opacity:.6;font-weight:500">ブラウザ内の以前の状態…</button>`:`<button class="btn sm" data-set="bk">${ic('undo',15)}以前の状態に戻す…</button>`}</div>
    <h3 style="margin:18px 0 8px;font-size:14px">このアプリについて</h3>
    <p class="tiny muted">かこピタ（家庭訪問・懇談 日程づくり）v.${APP_VER}　Created by ${APP_AUTHOR}</p>
    <p class="tiny muted">${SAFE_SHORT}</p>
@@ -13625,7 +13644,7 @@ A['settings']=()=>{
     if(e.target.closest('[data-close]')){el._close();return}
     const v=e.target.closest('[data-vari]');
     if(v){const a=v.dataset.vari;act(()=>{if(a==='add')setProp(P,'vari',P.vari.concat([['','']]));else if(a==='reset')setProp(P,'vari',ORIG_VARI.map(x=>[x[0],x[1]]));else setProp(P,'vari',P.vari.filter((_,i)=>i!==+v.dataset.i))});$('#variBody').innerHTML=variRows();return}
-    const s=e.target.closest('[data-set]');if(s){el._close();if(s.dataset.set==='namefont')A.namefont();else if(s.dataset.set==='sample')await sampleFlow();else if(s.dataset.set==='newevent')A.newevent();else if(s.dataset.set==='fdl')downloadJSON();else if(s.dataset.set==='fopen')openFile();else if(s.dataset.set==='bk')await A['bk-open']();else if(s.dataset.set==='sbk')await A['sbk-open']();else await wipeFlow()}
+    const s=e.target.closest('[data-set]');if(s){el._close();if(s.dataset.set==='namefont')A.namefont();else if(s.dataset.set==='sample')await sampleFlow();else if(s.dataset.set==='newevent')A.newevent();else if(s.dataset.set==='docout')A['docs-out']();else if(s.dataset.set==='docin')A['docs-in']();else if(s.dataset.set==='fdl')downloadJSON();else if(s.dataset.set==='fopen')openFile();else if(s.dataset.set==='bk')await A['bk-open']();else if(s.dataset.set==='sbk')await A['sbk-open']();else await wipeFlow()}
   });
   el.addEventListener('change',e=>{const o=e.target.dataset.opt;if(o){act(()=>setProp(P.opt,o,e.target.checked));return}
     if('vi' in e.target.dataset){const i=+e.target.dataset.vi,j=+e.target.dataset.vj;if(!P.vari[i]){$('#variBody').innerHTML=variRows();return}   // 「元に戻す」などで表が変わったあとの、古い行の編集は、表を描き直すだけにする
